@@ -1443,7 +1443,7 @@ function Index() {
                     <div className="tria-phone tria-phone-back" data-phone="back"><div className="tria-phone-screen">
                       <img src={triaLogo.url} alt="" className="tria-phone-logo" />
                       <div className="mt-auto flex flex-col gap-3">
-                        <p className="text-[19px] font-extrabold leading-tight text-white font-display">Sua presença digital, no <span className="text-[hsl(163_90%_55%)]">próximo nível.</span></p>
+                        <p className="text-[18px] font-extrabold leading-tight text-white font-display">Sua presença digital, no <span className="text-[hsl(163_90%_55%)]">próximo nível.</span></p>
                         <p className="text-[11px] leading-snug text-[#ffffffb3]">Sites, marketing e soluções sob medida para o seu negócio.</p>
                         <span className="tria-phone-chip">Vamos crescer juntos →</span>
                       </div>
