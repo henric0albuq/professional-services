@@ -30,6 +30,28 @@ function Index() {
   const [projectType, setProjectType] = useState("");
   const [fields, setFields] = useState<Record<string, string>>({});
   const [consultoriaServico, setConsultoriaServico] = useState<string | null>(null);
+  const phonesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = phonesRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const small = window.innerWidth < 768;
+      ctx = gsap.context(() => {
+        gsap.from("[data-phone]", { y: 60, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.15, scrollTrigger: { trigger: root, start: "top 85%", once: true } });
+        const floats = [
+          gsap.to('[data-phone="back"]', { y: small ? -8 : -14, rotation: "-=1.5", duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+          gsap.to('[data-phone="front"]', { y: small ? -11 : -20, rotation: "+=1.8", duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.6 }),
+        ];
+        ScrollTrigger.create({ trigger: root, start: "top bottom", end: "bottom top", onToggle: (st) => floats.forEach((t) => (st.isActive ? t.play() : t.pause())) });
+      }, root);
+    });
+    return () => { cancelled = true; ctx?.revert(); };
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1410,11 +1432,31 @@ function Index() {
               <section className="bg-dark-surface overflow-hidden relative py-16 px-0 md:py-24 md:px-0">
                 <div className="inset-0 opacity-60 pointer-events-none absolute [background-image:linear-gradient(rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:46px_46px]" aria-hidden="true" />
                 <div className="ml-auto mr-auto pl-5 pr-5 relative w-full xl:max-w-7xl">
-                  <div className="items-center flex flex-col gap-6 ml-auto mr-auto max-w-3xl opacity-100 text-center transform-none delay-0 duration-700 transition-all ease-[cubic-bezier(0,0,0.2,1)] [animation-duration:700ms] [animation-timing-function:cubic-bezier(0,0,0.2,1)]">
-                    <h2 className="font-display font-extrabold m-0 text-balance text-white text-[28px] tracking-[-0.7px] leading-[33.6px] md:text-[40px] md:tracking-[-1px] md:leading-10">Talvez você não precise de uma grande agência.</h2>
+                  <div className="tria-phones-hero grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8"><div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
+                    <h2 className="font-display font-extrabold m-0 text-balance text-white text-[28px] tracking-[-0.7px] leading-[33.6px] md:text-[40px] md:tracking-[-1px] md:leading-10">Talvez você não precise de uma <span className="text-[hsl(163_84%_50%)]">grande</span> agência.</h2>
                     <p className="m-0 max-w-2xl text-pretty text-[#ffffffbf] text-[16px] leading-[26px] md:text-[18px] md:leading-7">Talvez precise apenas de alguém que entenda o que seu negócio precisa e coloque isso para funcionar.</p>
                     <a className="ring-offset-background focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 shadow-glow hover:-translate-y-0.5 hover:brightness-[1.04] items-center rounded-[9999px] shadow-[var(--tw-ring-offset-shadow,0_0_#0000),var(--tw-ring-shadow,0_0_#0000),var(--tw-shadow)] text-[hsl(200_20%_8%)] inline-flex text-[1rem] font-semibold gap-2 h-14 justify-center leading-6 mt-2 pl-8 pr-8 duration-300 transition-all ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap [animation-duration:300ms] [background-image:linear-gradient(135deg,_hsl(163_90%_55%),_hsl(163_84%_44%)_48%,_hsl(165_87%_28%))] [text-decoration:inherit] disabled:opacity-50 disabled:pointer-events-none focus-visible:shadow-[var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0_0_#0000)] focus-visible:outline-transparent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 hover:transform-[translate(var(--tw-translate-x),var(--tw-translate-y))_rotate(var(--tw-rotate))_skewX(0)_skewY(0)_scaleX(var(--tw-scale-x))_scaleY(var(--tw-scale-y))] hover:[filter:var(--tw-blur)_var(--tw-brightness)]" href="https://wa.me/5561996038347?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20voc%C3%AAs%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20solu%C3%A7%C3%B5es%20digitais." rel="noopener noreferrer" target="_blank"><svg className="block shrink-0 h-4 pointer-events-none align-middle w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...({ xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24" } as any)}><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>Quero conversar sobre meu negócio</a>
                     <p className="text-[0.875rem] leading-5 m-0 text-pretty text-[#ffffff99]">Sem compromisso: a conversa serve para entender o que faz sentido para você.</p>
+                  </div>
+                  <div ref={phonesRef} className="tria-phones" aria-hidden="true">
+                    <div className="tria-phones-glow" />
+                    <div className="tria-phone tria-phone-back" data-phone="back"><div className="tria-phone-screen">
+                      <img src={triaLogo.url} alt="" className="tria-phone-logo" />
+                      <div className="mt-auto flex flex-col gap-3">
+                        <p className="text-[18px] font-extrabold leading-tight text-white font-display">Sua presença digital, no <span className="text-[hsl(163_90%_55%)]">próximo nível.</span></p>
+                        <p className="text-[11px] leading-snug text-[#ffffffb3]">Sites, marketing e soluções sob medida para o seu negócio.</p>
+                        <span className="tria-phone-chip">Vamos crescer juntos →</span>
+                      </div>
+                    </div></div>
+                    <div className="tria-phone tria-phone-front" data-phone="front"><div className="tria-phone-screen">
+                      <div className="flex items-center justify-between"><img src={triaLogo.url} alt="" className="h-5 w-auto" /><span className="text-[9px] text-[#ffffff80]">Painel</span></div>
+                      <p className="mt-3 text-[30px] font-extrabold leading-none text-[hsl(163_90%_55%)] font-display">+245%</p>
+                      <p className="mt-1 text-[10px] text-[#ffffffb3]">Seu crescimento nos últimos 30 dias.</p>
+                      <svg viewBox="0 0 160 60" className="mt-2 w-full"><defs><linearGradient id="triaLineFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="hsl(163 90% 55%)" stopOpacity=".35" /><stop offset="1" stopColor="hsl(163 90% 55%)" stopOpacity="0" /></linearGradient></defs><path d="M0 52 L20 46 L38 48 L56 38 L76 40 L96 28 L116 24 L136 12 L160 4 L160 60 L0 60Z" fill="url(#triaLineFill)" /><path d="M0 52 L20 46 L38 48 L56 38 L76 40 L96 28 L116 24 L136 12 L160 4" fill="none" stroke="hsl(163 90% 55%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <div className="mt-2 grid grid-cols-2 gap-1.5">{["Mais visibilidade", "Mais clientes", "Mais resultados", "Seu negócio mais forte"].map((t) => <div key={t} className="tria-phone-card">{t}</div>)}</div>
+                      <div className="tria-phone-banner">Soluções digitais que realmente funcionam.</div>
+                    </div></div>
+                  </div>
                   </div>
                 </div>
               </section>
