@@ -10,3 +10,8 @@
 - [x] Implementar troca segura de e-mail e senha na própria conta administrativa, preservando as fotos e permissões.
 - [x] Testar validação, reautenticação e formulários no computador e celular sem alterar as credenciais reais. Alteração real e confirmação por e-mail ficam para o proprietário; não foram executadas nos testes.
 - [x] Substituir o brilho periódico dos exemplos de Social Media por imagens de cada negócio e conferir no computador e celular.
+- [x] Preparar imagens e fotos do portfólio para publicação externa na Vercel.
+- [x] Verificar arquivos exportados e testes de publicação das imagens.
+
+- [x] Conferir imagens em https://professional-services-ten.vercel.app/ (publicação atual e correção local).
+- [ ] Confirmar imagens após novo deploy na Vercel — depende de o proprietário publicar a versão sincronizada com o comando npm run build.
