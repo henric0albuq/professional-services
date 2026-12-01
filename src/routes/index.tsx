@@ -30,6 +30,28 @@ function Index() {
   const [projectType, setProjectType] = useState("");
   const [fields, setFields] = useState<Record<string, string>>({});
   const [consultoriaServico, setConsultoriaServico] = useState<string | null>(null);
+  const phonesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = phonesRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const small = window.innerWidth < 768;
+      ctx = gsap.context(() => {
+        gsap.from("[data-phone]", { y: 60, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.15, scrollTrigger: { trigger: root, start: "top 85%", once: true } });
+        const floats = [
+          gsap.to('[data-phone="back"]', { y: small ? -8 : -14, rotation: "-=1.5", duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+          gsap.to('[data-phone="front"]', { y: small ? -11 : -20, rotation: "+=1.8", duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.6 }),
+        ];
+        ScrollTrigger.create({ trigger: root, start: "top bottom", end: "bottom top", onToggle: (st) => floats.forEach((t) => (st.isActive ? t.play() : t.pause())) });
+      }, root);
+    });
+    return () => { cancelled = true; ctx?.revert(); };
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

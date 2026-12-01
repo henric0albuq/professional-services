@@ -306,3 +306,26 @@
     transform: none;
   }
 }
+
+/* "Talvez você não precise de uma grande agência" — floating phones */
+.tria-phones { position: relative; width: min(100%, 460px); height: 470px; margin: 0 auto; }
+.tria-phones-glow { position: absolute; inset: 15% 10%; border-radius: 50%; background: radial-gradient(circle, hsl(163 84% 44% / .35), transparent 65%); filter: blur(30px); pointer-events: none; }
+.tria-phone { position: absolute; top: 20px; width: 210px; aspect-ratio: 9 / 19.2; border-radius: 34px; padding: 7px;
+  background: linear-gradient(145deg, #f4f6f7, #8d9497 35%, #e6e9ea 55%, #6c7275);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / .8), 0 0 40px -8px hsl(163 84% 44% / .45); will-change: transform; }
+.tria-phone::before { content: ""; position: absolute; top: 15px; left: 50%; width: 62px; height: 17px; transform: translateX(-50%); border-radius: 999px; background: #000; z-index: 2; }
+.tria-phone-back { left: 4%; transform: rotate(-8deg); }
+.tria-phone-front { right: 4%; top: 50px; width: 224px; transform: rotate(7deg); z-index: 1; }
+.tria-phone-screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 28px; padding: 40px 14px 16px;
+  background: radial-gradient(circle at 80% 0%, hsl(163 84% 30% / .45), transparent 55%), linear-gradient(180deg, #06110d, #020504);
+  box-shadow: inset 0 0 0 1px hsl(163 84% 44% / .25); text-align: left; }
+.tria-phone-logo { width: 110px; height: auto; }
+.tria-phone-chip { align-self: flex-start; border-radius: 999px; padding: 6px 12px; font-size: 10px; font-weight: 700; color: hsl(200 20% 8%); background: linear-gradient(135deg, hsl(163 90% 55%), hsl(163 84% 40%)); }
+.tria-phone-card { border-radius: 10px; padding: 7px 6px; font-size: 9px; font-weight: 600; line-height: 1.2; color: #fff; background: hsl(163 84% 44% / .08); border: 1px solid hsl(163 84% 44% / .3); }
+.tria-phone-banner { margin-top: auto; border-radius: 12px; padding: 8px 10px; font-size: 10px; font-weight: 700; color: hsl(163 90% 60%); background: hsl(163 84% 44% / .12); border: 1px solid hsl(163 84% 44% / .4); }
+@media (max-width: 767px) {
+  .tria-phones { width: min(100%, 340px); height: 360px; }
+  .tria-phone { width: 158px; border-radius: 28px; padding: 6px; }
+  .tria-phone-front { width: 170px; top: 40px; }
+  .tria-phone-screen { border-radius: 23px; padding: 34px 10px 12px; zoom: .76; }
+}
