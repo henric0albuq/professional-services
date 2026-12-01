@@ -10,3 +10,5 @@
 - [x] Implementar troca segura de e-mail e senha na própria conta administrativa, preservando as fotos e permissões.
 - [x] Testar validação, reautenticação e formulários no computador e celular sem alterar as credenciais reais. Alteração real e confirmação por e-mail ficam para o proprietário; não foram executadas nos testes.
 - [x] Substituir o brilho periódico dos exemplos de Social Media por imagens de cada negócio e conferir no computador e celular.
+- [ ] Preparar imagens e fotos do portfólio para publicação externa na Vercel.
+- [ ] Verificar arquivos exportados e testes de publicação das imagens.
