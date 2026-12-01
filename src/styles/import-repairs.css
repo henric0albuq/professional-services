@@ -239,16 +239,32 @@
   height: auto;
   mask-image: linear-gradient(to bottom, #000 78%, transparent 99%);
 }
-/* Folder art sits exactly on the tablet screen (283,212)-(1321,796) of the 1600x1200 device image */
+/* Folder art fills the whole tablet screen of the device image; 16:9 art is shown whole, with a blurred copy filling the taller screen */
 .tria-tablet-screen {
   position: absolute;
-  left: 17.6875%;
-  top: 17.6667%;
-  width: 64.875%;
-  height: 48.6667%;
-  object-fit: contain;
-  background: #050807;
-  border-radius: 0.4%;
+  left: 17.7%;
+  top: 12.9%;
+  width: 65%;
+  height: 58.2%;
+  overflow: hidden;
+  border-radius: 0.6%;
+  background: #050807 center / cover no-repeat;
+  display: flex;
+  align-items: center;
+}
+.tria-tablet-screen::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: inherit;
+  filter: blur(18px) brightness(0.55);
+}
+.tria-tablet-screen img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.6);
 }
 .tria-tablet-stage::before {
   content: "";
