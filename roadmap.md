@@ -12,3 +12,5 @@
 - [x] Substituir o brilho periódico dos exemplos de Social Media por imagens de cada negócio e conferir no computador e celular.
 - [ ] Preparar imagens e fotos do portfólio para publicação externa na Vercel.
 - [ ] Verificar arquivos exportados e testes de publicação das imagens.
+
+- [ ] Conferir imagens em https://professional-services-ten.vercel.app/ (publicação atual e correção local).
