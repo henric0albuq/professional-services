@@ -8,6 +8,7 @@ import triaLogo from "@/assets/tria-logo-transparente.png.asset.json";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import tabletFolder from "@/assets/tria-folder-tablet.webp.asset.json";
+import folderTela from "@/assets/tria-folder-tela.png.asset.json";
 import repairCSS from "../styles/import-repairs.css?inline";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?inline";
@@ -1675,7 +1676,7 @@ function Index() {
                 <div className="ml-auto mr-auto pl-5 pr-5 w-full xl:max-w-7xl">
                   <div className="opacity-100 transform-none delay-0 duration-700 transition-all ease-[cubic-bezier(0,0,0.2,1)] [animation-duration:700ms] [animation-timing-function:cubic-bezier(0,0,0.2,1)]">
                     <figure className="tria-tablet-stage" aria-label="Folder TRIA+ Soluções Digitais">
-                      <img className="tria-tablet-img" src={tabletFolder.url} alt="Duas mãos segurando um tablet com o folder da TRIA+ Soluções Digitais: consultorias, social media, cobertura de eventos ao vivo e planilhas de gestão financeira. WhatsApp (61) 99603-8347." width={1600} height={1200} loading="lazy" decoding="async" />
+                      <div className="tria-tablet-device"><img className="tria-tablet-img" src={tabletFolder.url} alt="Duas mãos segurando um tablet com o folder da TRIA+ Soluções Digitais: consultorias, social media, cobertura de eventos ao vivo e planilhas de gestão financeira. WhatsApp (61) 99603-8347." width={1600} height={1200} loading="lazy" decoding="async" /><div className="tria-tablet-screen" aria-hidden="true" style={{ backgroundImage: `url(${folderTela.url})` }}><img src={folderTela.url} alt="" width={1920} height={1080} loading="lazy" decoding="async" /></div></div>
                     </figure>
                   </div>
                 </div>
