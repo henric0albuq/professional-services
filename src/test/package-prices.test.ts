@@ -50,6 +50,15 @@ describe("Pacotes section", () => {
     expect(body).not.toContain("Consultorias Financeiras");
   });
 
+  it("lists Precificação among the spreadsheet package topics", () => {
+    const start = pacotes!.body.indexOf("Pacote Planilhas Financeiras");
+    const card = pacotes!.body.slice(start, pacotes!.body.indexOf("</article>", start));
+    expect(card).toContain("Precificação");
+    expect(card).toContain("Fichas técnicas");
+    expect(card).toContain("Gestão de estoque - gestão lote/validades");
+    expect(card).toContain("Cadastro de clientes / Fornecedores");
+  });
+
   it("has no comparison section anywhere on the page", () => {
     expect(sections.some((s) => s.body.includes(">Comparação<"))).toBe(false);
     expect(sections.some((s) => s.body.includes("Serviço individual, dois serviços"))).toBe(false);
