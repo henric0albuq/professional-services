@@ -29,10 +29,24 @@ describe("Pacotes section", () => {
     expect(pacotes).toBeDefined();
   });
 
-  it("shows no prices in the package cards or in the WhatsApp messages they send", () => {
-    expect(pacotes!.body).not.toMatch(/R\$/);
-    expect(pacotes!.body).not.toMatch(/R%24/);
-    expect(pacotes!.body).not.toMatch(/Os valores apresentados/);
+  it("shows the hourly price of every priced package", () => {
+    const body = pacotes!.body;
+    expect(body).toContain("R$ 250");
+    expect(body).toContain("R$ 360");
+    expect(body).toContain("R$ 300");
+    expect(body).toContain("R$ 500");
+    expect(body).toContain("R$ 320");
+  });
+
+  it("writes every price in the R$ 000/hora format", () => {
+    const priced = pacotes!.body.match(/R\$ (250|360|300|500|320)<span[^>]*>\/hora<\/span>/g) ?? [];
+    expect(priced.length).toBe(5);
+  });
+
+  it("has a Consultorias Financeiras package card", () => {
+    const body = pacotes!.body;
+    expect(body).toContain("Consultorias Financeiras");
+    expect(body).toContain("Quero uma consultoria financeira");
   });
 
   it("has no comparison section anywhere on the page", () => {
