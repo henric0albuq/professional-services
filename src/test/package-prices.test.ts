@@ -43,10 +43,11 @@ describe("Pacotes section", () => {
     expect(priced.length).toBe(5);
   });
 
-  it("has a Consultorias Financeiras package card", () => {
+  it("has a Consultorias Empresariais package card", () => {
     const body = pacotes!.body;
-    expect(body).toContain("Consultorias Financeiras");
-    expect(body).toContain("Quero uma consultoria financeira");
+    expect(body).toContain("Consultorias Empresariais");
+    expect(body).toContain("Quero uma consultoria empresarial");
+    expect(body).not.toContain("Consultorias Financeiras");
   });
 
   it("has no comparison section anywhere on the page", () => {
