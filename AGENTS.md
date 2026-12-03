@@ -15,3 +15,4 @@
 - Portfolio photos live in the portfolio_photos table (public read, admin-only writes via has_role); /admin manages them with uploads in the private 'portfolio' bucket using long-lived signed URLs, because public buckets are blocked in this workspace.
 - Administrative credential changes use an isolated nonpersistent Auth client to reauthenticate the current identity and verify has_role before updateUser; this preserves the account, portfolio ownership, and active session until password-change sign-out.
 - Preserve CDN asset pointers and materialize their public image bytes at build time for external hosting; this keeps source lightweight while serving the same relative paths on Vercel without changing storage permissions.
+- Extra admins (max 5) come from the admin_invites e-mail allowlist; a signup/Google trigger and invite trigger grant the role, so admin access never depends on client checks.
