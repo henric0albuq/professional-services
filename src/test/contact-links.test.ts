@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const PAGES = ["src/routes/index.tsx", "src/routes/portfolio.tsx"];
-const CORRECT = "https://www.instagram.com/triadigitalsolucoes";
+const CORRECT = "https://www.instagram.com/triasolucoesdigitais";
+const EMAIL = "geral@triasolucoesdigitais.com";
 const WA_NUMBER = "5561996038347";
 const WA_DISPLAY = "(61) 99603-8347";
 
@@ -26,13 +27,20 @@ describe("Instagram contact", () => {
   it.each(PAGES)("%s links only to the correct Instagram page", (page) => {
     const source = readFileSync(resolve(process.cwd(), page), "utf8");
     expect(source).toContain(CORRECT);
-    expect(source).not.toMatch(/instagram\.com\/triadigital(?!solucoes)/);
+    expect(source).not.toMatch(/instagram\.com\/triadigital/);
     expect(source).not.toContain("@triadigital<");
+  });
+
+  it.each(PAGES)("%s shows the contact e-mail as %s", (page) => {
+    const source = readFileSync(resolve(process.cwd(), page), "utf8");
+    expect(source).toContain(`mailto:${EMAIL}`);
+    expect(source).toContain(EMAIL);
+    expect(source).not.toContain("grupotriasolucoes@gmail.com");
   });
 
   it.each(PAGES)("%s floats an Instagram button above the WhatsApp one", (page) => {
     const source = readFileSync(resolve(process.cwd(), page), "utf8");
-    const ig = source.indexOf('aria-label="Instagram @triadigitalsolucoes"');
+    const ig = source.indexOf('aria-label="Instagram @triasolucoesdigitais"');
     const wa = source.indexOf('aria-label="Falar pelo WhatsApp');
     expect(ig).toBeGreaterThan(-1);
     expect(wa).toBeGreaterThan(-1);
