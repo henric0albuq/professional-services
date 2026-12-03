@@ -1756,7 +1756,7 @@ function Index() {
                 </div>
                 <div className="border-[hsl(var(--primary-foreground)/0.1)]! border-t flex text-[0.875rem] gap-3 leading-5 mt-12 pt-6 text-[#ffffff99] flex-col justify-normal [align-items:normal] [place-content:normal] [place-items:normal] md:items-center md:flex-row md:justify-between md:[place-content:normal_space-between] md:[place-items:center_normal]">
                   <p className="m-0 text-pretty">© 2026 TRIA+ Soluções Digitais. Todos os direitos reservados.</p>
-                  <p className="m-0 text-pretty">Landing pages • Marketing e Instagram • Planilhas financeiras</p>
+                  <p className="m-0 text-pretty">Landing pages • Marketing e Instagram • Planilhas financeiras • Consultorias empresariais</p>
                 </div>
               </div>
             </footer>
